@@ -1,0 +1,47 @@
+{
+    "checkpoint_name": "FINAL_DATASET_AUDIT_COMPLETE",
+    "created_at": "2026-08-16T08:13:48.598091",
+    "dataset": {
+        "final_metadata": 10668,
+        "train": 7245,
+        "validation": 1552,
+        "test": 1871,
+        "bangladesh_test": 582,
+        "international_test": 1289
+    },
+    "quality": {
+        "removed_images": 22,
+        "train_validation_leakage": 0,
+        "train_test_leakage": 0,
+        "validation_test_leakage": 0,
+        "internal_duplicates": 0
+    },
+    "pipeline": {
+        "framework": "PyTorch",
+        "image_size": "224x224",
+        "batch_size": 32,
+        "workers": 2,
+        "num_classes": 5
+    },
+    "class_mapping": {
+        "Cardboard": 0,
+        "Glass": 1,
+        "Metal": 2,
+        "Paper": 3,
+        "Plastic": 4
+    },
+    "training_balance": {
+        "Cardboard": 1193,
+        "Glass": 1433,
+        "Metal": 1594,
+        "Paper": 1793,
+        "Plastic": 1233
+    },
+    "class_weights": {
+        "Cardboard": 1.2148,
+        "Glass": 1.0113,
+        "Metal": 0.9092,
+        "Paper": 0.8083,
+        "Plastic": 1.1753
+    }
+}

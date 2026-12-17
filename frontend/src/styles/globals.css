@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@keyframes wastelens-intro-glow {
+  0%, 100% { opacity: .35; transform: scale(1); }
+  50% { opacity: .75; transform: scale(1.12); }
+}
+
+@keyframes wastelens-intro-content {
+  0% { opacity: 0; transform: translateY(18px) scale(.94); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes wastelens-intro-sparkle {
+  0%, 100% { opacity: .45; transform: translateY(0) rotate(0); }
+  50% { opacity: 1; transform: translateY(-4px) rotate(12deg); }
+}
+
+@keyframes wastelens-intro-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes wastelens-intro-reveal {
+  0% { opacity: 0; transform: translateY(12px) scale(.9); filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes wastelens-decor-reveal {
+  from { opacity: 0; filter: blur(4px) drop-shadow(0 0 0 rgba(16, 185, 129, 0)); }
+  to { opacity: .17; filter: blur(0) drop-shadow(0 0 12px rgba(16, 185, 129, .10)); }
+}
+
+@keyframes wastelens-orbit-loop {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+@keyframes wastelens-orbit-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wastelens-orbit-depth {
+  0%, 100% { opacity: .48; transform: scale(.88); filter: brightness(.8); }
+  25%, 75% { opacity: .72; transform: scale(1.04); filter: brightness(1.06); }
+  50% { opacity: .56; transform: scale(.94); filter: brightness(.9); }
+}
+
+.wastelens-intro-glow {
+  background: radial-gradient(ellipse at 50% 45%, rgba(16, 185, 129, .19), transparent 48%),
+    radial-gradient(ellipse at 20% 80%, rgba(14, 165, 233, .11), transparent 42%);
+  animation: wastelens-intro-glow 7.4s ease-in-out both;
+}
+
+.wastelens-intro-grid {
+  background-image: linear-gradient(rgba(148, 163, 184, .12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, .12) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+}
+
+.wastelens-logo-icon { opacity: 0; animation: wastelens-intro-reveal 700ms cubic-bezier(.2,.8,.2,1) 500ms both; }
+.wastelens-logo-title { opacity: 0; animation: wastelens-intro-reveal 700ms cubic-bezier(.2,.8,.2,1) 800ms both; }
+.wastelens-logo-byline { opacity: 0; animation: wastelens-intro-reveal 700ms cubic-bezier(.2,.8,.2,1) 1200ms both; }
+.wastelens-intro-sparkle { animation: wastelens-intro-sparkle 1.5s ease-in-out infinite; }
+.wastelens-intro-progress { animation: wastelens-intro-progress 7.4s linear both; }
+.wastelens-intro-exit { animation: wastelens-intro-fade 1600ms ease-in both; }
+.wastelens-intro-content-exit { animation: wastelens-intro-content-out 1600ms ease-in both; }
+
+.wastelens-orbit-stage { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; animation: wastelens-orbit-reveal 700ms ease-out 200ms both; }
+.wastelens-orbit-node {
+  position: absolute;
+  inset: 0;
+  width: 58px;
+  height: 72px;
+  margin: auto;
+  offset-path: ellipse(min(36vw, 410px) min(30vh, 235px) at 50% 50%);
+  offset-anchor: 50% 50%;
+  offset-rotate: 0deg;
+  animation-name: wastelens-orbit-loop;
+  animation-duration: 12s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.wastelens-orbit-depth { display: flex; flex-direction: column; align-items: center; gap: 3px; animation: wastelens-orbit-depth 12s ease-in-out infinite; }
+.wastelens-orbit-label { color: rgba(203, 213, 225, .48); font: 700 8px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-shadow: 0 0 10px rgba(16,185,129,.16); }
+.wastelens-orbit-plastic { animation-delay: 0s; }
+.wastelens-orbit-glass { animation-delay: -9.6s; animation-direction: reverse; }
+.wastelens-orbit-metal { animation-delay: -4.8s; }
+.wastelens-orbit-cardboard { animation-delay: -4.8s; animation-direction: reverse; }
+.wastelens-orbit-paper { animation-delay: -9.6s; }
+.wastelens-orbit-glass .wastelens-orbit-depth { animation-delay: -9.6s; }
+.wastelens-orbit-metal .wastelens-orbit-depth { animation-delay: -4.8s; }
+.wastelens-orbit-cardboard .wastelens-orbit-depth { animation-delay: -4.8s; }
+.wastelens-orbit-paper .wastelens-orbit-depth { animation-delay: -9.6s; }
+
+@media (max-width: 640px) {
+  .wastelens-orbit-node { offset-path: ellipse(min(42vw, 155px) min(30vh, 190px) at 50% 50%); }
+  .wastelens-orbit-node svg { width: 42px; height: 50px; }
+  .wastelens-orbit-node { width: 48px; height: 58px; }
+  .wastelens-orbit-label { font-size: 7px; }
+}
+
+@keyframes wastelens-intro-fade { to { opacity: 0; visibility: hidden; } }
+@keyframes wastelens-intro-content-out { to { opacity: 0; transform: scale(1.035); filter: blur(5px); } }
+@keyframes wastelens-main-reveal { from { opacity: 0; } to { opacity: 1; } }
+.wastelens-main-reveal { animation: wastelens-main-reveal 180ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wastelens-intro-glow, .wastelens-intro-content, .wastelens-intro-sparkle,
+  .wastelens-intro-progress, .wastelens-intro-exit, .wastelens-intro-content-exit {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .wastelens-orbit-stage { animation-duration: 1ms !important; }
+  .wastelens-orbit-node { animation: none !important; }
+  .wastelens-orbit-depth, .wastelens-logo-icon, .wastelens-logo-title, .wastelens-logo-byline { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+  .wastelens-orbit-plastic { offset-distance: 0%; }
+  .wastelens-orbit-glass { offset-distance: 20%; }
+  .wastelens-orbit-metal { offset-distance: 40%; }
+  .wastelens-orbit-cardboard { offset-distance: 60%; }
+  .wastelens-orbit-paper { offset-distance: 80%; }
+}
+
+/* Keep secondary text readable across all screens in either theme. */
+.dark :is(.text-slate-400, .text-slate-500, .text-slate-600,
+  .text-gray-400, .text-gray-500, .text-gray-600,
+  [class*="text-[#64748B]"], [class*="text-[#94A3B8]"],
+  [class*="text-[#475569]"], [class*="text-[#334155]"]) {
+  color: #D1DCE8;
+}
+
+.dark :is(.text-slate-700, .text-slate-800, .text-slate-900,
+  .text-gray-700, .text-gray-800, .text-gray-900,
+  [class*="text-[#0F172A]"]) {
+  color: #F1F5F9;
+}
+
+.light-theme :is(.text-slate-400, .text-gray-400,
+  [class*="text-[#94A3B8]"]) {
+  color: #475569;
+}
+
+@layer base {
+  :root {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 142 71% 45%;
+    --primary-foreground: 144 100% 97%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 142 71% 45%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 16%;
+    --input: 217 33% 16%;
+    --ring: 142 71% 45%;
+
+    --radius: 0.75rem;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

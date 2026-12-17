@@ -1,0 +1,32 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider             = "prisma-client-py"
+  recursive_type_depth = 5
+}
+
+model Prediction {
+  id                String   @id @default(uuid())
+  created_at        DateTime @default(now())
+  predicted_class   String
+  confidence        Float
+  cascade_triggered Boolean  @default(false)
+  models_used       String[]
+  prediction_path   String   @default("fast")
+  source            String   @default("API")
+  source_domain     String   @default("unknown")
+  model_name        String   @default("MobileNetV3-Large")
+  model_version     String   @default("unknown")
+  checkpoint_hash   String?
+  cache_hit         Boolean  @default(false)
+  inference_time_ms Float    @default(0.0)
+  e2e_time_ms       Float    @default(0.0)
+  probabilities     Json?
+  heatmap_base64    String?
+  image_url         String?
+
+  @@map("predictions")
+}
